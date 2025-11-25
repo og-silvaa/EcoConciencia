@@ -115,11 +115,31 @@
         nav {
             background: #388e3c;
             padding: 1rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
             position: relative;
+            z-index: 100;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.5s ease, transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        nav.sticky {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: auto;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+            animation: slideUpFade 0.5s ease-out;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         nav::before {
@@ -1700,6 +1720,31 @@
                     behavior: 'smooth'
                 });
             });
+        });
+
+        // ===== NAVEGACIÓN STICKY EN LA PARTE INFERIOR =====
+        const nav = document.querySelector('nav');
+        let navOriginalTop = 0;
+        
+        // Obtener la posición original del nav después de que el DOM cargue
+        window.addEventListener('load', () => {
+            navOriginalTop = nav.offsetTop + nav.offsetHeight;
+        });
+
+        // Detectar scroll y fijar navegación en la parte inferior
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const navBottom = nav.getBoundingClientRect().bottom;
+            
+            // Si el nav se sale de la vista por arriba, fijarlo en la parte inferior
+            if (scrollTop > navOriginalTop) {
+                nav.classList.add('sticky');
+            } else {
+                nav.classList.remove('sticky');
+            }
+            
+            lastScrollTop = scrollTop;
         });
 
         // ===== MODO OSCURO =====
