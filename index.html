@@ -484,10 +484,21 @@
 
     <footer>
         <p>🌿 Eco Conciencia - Cada acción cuenta para un mundo mejor</p>
-        <p>© 2024 - Hecho con amor por el planeta</p>
+        <p id="copyright"></p>
     </footer>
 
     <script>
+        // Configuración
+        const CAROUSEL_ROTATION_INTERVAL = 5000; // milisegundos entre rotaciones del carrusel
+        
+        // Factores de emisión de CO2 (kg CO2 por unidad)
+        const CO2_FACTOR_TRANSPORTE = 0.21; // kg CO2 por km en coche promedio
+        const CO2_FACTOR_ELECTRICIDAD = 0.1; // kg CO2 por hora de uso eléctrico promedio
+        const CO2_FACTOR_CARNE = 2.5; // kg CO2 por porción de carne
+
+        // Establecer año dinámico en copyright
+        document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} - Hecho con amor por el planeta`;
+
         // Datos curiosos para el carrusel
         const facts = [
             "Cada año se vierten al océano más de 8 millones de toneladas de plástico.",
@@ -516,8 +527,8 @@
             showFact();
         }
         
-        // Auto-rotate facts every 5 seconds
-        setInterval(nextFact, 5000);
+        // Auto-rotate facts
+        setInterval(nextFact, CAROUSEL_ROTATION_INTERVAL);
 
         // Calculadora de huella de carbono
         function calcularHuella() {
@@ -525,10 +536,10 @@
             const horas = parseFloat(document.getElementById('electricidad').value) || 0;
             const carne = parseInt(document.getElementById('carne').value) || 0;
             
-            // Fórmulas aproximadas de CO2
-            const co2Transporte = km * 0.21; // kg CO2 por km en coche promedio
-            const co2Electricidad = horas * 0.1; // kg CO2 por hora de uso eléctrico promedio
-            const co2Carne = carne * 2.5; // kg CO2 por porción de carne
+            // Cálculos de CO2 usando factores de emisión
+            const co2Transporte = km * CO2_FACTOR_TRANSPORTE;
+            const co2Electricidad = horas * CO2_FACTOR_ELECTRICIDAD;
+            const co2Carne = carne * CO2_FACTOR_CARNE;
             
             const totalCO2 = (co2Transporte + co2Electricidad + co2Carne).toFixed(2);
             
