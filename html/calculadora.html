@@ -1,0 +1,32 @@
+<section id="calculadora">
+    <h2>🧮 Calculadora de Huella de Carbono</h2>
+    <p>Calcula tu impacto ambiental diario y descubre cómo puedes reducirlo.</p>
+    
+    <div class="calculator">
+        <h3>Calcula tu huella de carbono diaria</h3>
+        <div class="form-group">
+            <label for="transporte">¿Cuántos kilómetros recorres en coche al día?</label>
+            <input type="number" id="transporte" placeholder="Ej: 20" min="0">
+        </div>
+        <div class="form-group">
+            <label for="electricidad">¿Cuántas horas usas aparatos eléctricos al día?</label>
+            <input type="number" id="electricidad" placeholder="Ej: 8" min="0">
+        </div>
+        <div class="form-group">
+            <label for="carne">¿Cuántas porciones de carne consumes al día?</label>
+            <select id="carne">
+                <option value="0">Ninguna (vegetariano/vegano)</option>
+                <option value="1">1 porción</option>
+                <option value="2">2 porciones</option>
+                <option value="3">3 o más porciones</option>
+            </select>
+        </div>
+        <button onclick="calcularHuella()">Calcular mi Huella</button>
+        
+        <div class="result" id="resultado">
+            <h4>Tu huella de carbono diaria aproximada:</h4>
+            <p class="co2-value" id="co2-value">0 kg CO₂</p>
+            <p id="recomendacion"></p>
+        </div>
+    </div>
+</section>

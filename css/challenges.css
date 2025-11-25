@@ -1,0 +1,167 @@
+/* ===== DESAFÍOS SEMANALES ===== */
+.challenge-container {
+    margin-top: 1.5rem;
+}
+
+.challenge-card {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-left: 6px solid #ff9800;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.2);
+}
+
+.challenge-card h3 {
+    color: #e65100;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: #e0e0e0;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.progress-text {
+    text-align: center;
+    font-weight: bold;
+    color: #e65100;
+}
+
+.upcoming-challenges {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.upcoming-challenges h4 {
+    color: #2e7d32;
+    margin-bottom: 0.5rem;
+}
+
+.upcoming-challenges ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.upcoming-challenges li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.upcoming-challenges li:last-child {
+    border-bottom: none;
+}
+
+/* ===== LOGROS/BADGES ===== */
+.achievements-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.achievement-badge {
+    background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 3px solid #fdd835;
+    transition: all 0.3s ease;
+}
+
+.achievement-badge.locked {
+    opacity: 0.4;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    border-color: #bdbdbd;
+}
+
+.achievement-badge:not(.locked):hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(253, 216, 53, 0.4);
+}
+
+.achievement-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.achievement-name {
+    font-weight: bold;
+    color: #f57f17;
+    margin-bottom: 0.25rem;
+}
+
+.achievement-description {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* ===== MODO OSCURO - DESAFÍOS Y LOGROS ===== */
+body.dark-mode .challenge-card {
+    background: linear-gradient(135deg, #3d2817 0%, #4a3520 100%);
+    border-left-color: #ff9800;
+}
+
+body.dark-mode .challenge-card h3 {
+    color: #ffb74d;
+}
+
+body.dark-mode .challenge-card p {
+    color: #c0c0c0;
+}
+
+body.dark-mode .progress-bar {
+    background: #424242;
+}
+
+body.dark-mode .progress-text {
+    color: #ffb74d;
+}
+
+body.dark-mode .upcoming-challenges {
+    background: #2a2a2a;
+}
+
+body.dark-mode .upcoming-challenges h4 {
+    color: #81c784;
+}
+
+body.dark-mode .upcoming-challenges li {
+    border-bottom-color: #424242;
+    color: #c0c0c0;
+}
+
+body.dark-mode .achievement-badge {
+    background: linear-gradient(135deg, #4a4520 0%, #5a5530 100%);
+    border-color: #fdd835;
+}
+
+body.dark-mode .achievement-badge.locked {
+    background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+    border-color: #666;
+}
+
+body.dark-mode .achievement-name {
+    color: #ffd54f;
+}
+
+body.dark-mode .achievement-description {
+    color: #a0a0a0;
+}
