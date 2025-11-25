@@ -484,6 +484,579 @@
             font-size: 1.5rem;
         }
 
+        /* Modo Oscuro */
+        body.dark-mode {
+            background: linear-gradient(180deg, #0a1f0a 0%, #1a2f1a 20%, #2a3f2a 40%, #3a4f3a 60%, #4a5f4a 80%, #5a6f5a 100%);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode section {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .tip-card {
+            background: linear-gradient(135deg, #2d3d2d 0%, #3d4d3d 100%);
+        }
+
+        body.dark-mode .calculator,
+        body.dark-mode .quiz-question {
+            background: #2a2a2a;
+        }
+
+        body.dark-mode .tip-card p,
+        body.dark-mode p {
+            color: #c0c0c0;
+        }
+
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(46, 125, 50, 0.9);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Desafíos Semanales */
+        .challenge-container {
+            margin-top: 1.5rem;
+        }
+
+        .challenge-card {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 6px solid #ff9800;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.2);
+        }
+
+        .challenge-card h3 {
+            color: #e65100;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-weight: bold;
+            color: #e65100;
+        }
+
+        .upcoming-challenges {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .upcoming-challenges h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+
+        .upcoming-challenges ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .upcoming-challenges li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .upcoming-challenges li:last-child {
+            border-bottom: none;
+        }
+
+        /* Logros/Badges */
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .achievement-badge {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 3px solid #fdd835;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-badge.locked {
+            opacity: 0.4;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-color: #bdbdbd;
+        }
+
+        .achievement-badge:not(.locked):hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(253, 216, 53, 0.4);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-name {
+            font-weight: bold;
+            color: #f57f17;
+            margin-bottom: 0.25rem;
+        }
+
+        .achievement-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Comparador de Huella */
+        .comparison-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            margin-top: 2rem;
+            height: 200px;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .bar-container {
+            text-align: center;
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+
+        .bar {
+            background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+            border-radius: 10px 10px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+        }
+
+        .bar.yours {
+            background: linear-gradient(180deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .bar-label {
+            margin-top: 0.5rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Recursos y Enlaces */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-top: 4px solid #2196f3;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+        }
+
+        .resource-card h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card .resource-type {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Contador de Impacto */
+        .impact-counter {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .impact-stat {
+            text-align: center;
+        }
+
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffd54f;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Galería de Imágenes */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #757575 0%, #424242 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Calendario */
+        .calendar-events {
+            margin-top: 1.5rem;
+        }
+
+        .calendar-event {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border-left: 5px solid #0288d1;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+        }
+
+        .event-date {
+            font-weight: bold;
+            color: #01579b;
+            margin-bottom: 0.25rem;
+        }
+
+        .event-title {
+            color: #0277bd;
+            font-size: 1.1rem;
+        }
+
+        /* Testimonios */
+        .testimonial-slider {
+            margin-top: 1.5rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial {
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .testimonial-role {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Newsletter/Contacto */
+        .newsletter-form {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .newsletter-form h3 {
+            color: #6a1b9a;
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row input {
+            flex: 1;
+        }
+
+        .newsletter-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ce93d8;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+        }
+
+        .chatbot-button {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-message.bot {
+            flex-direction: row;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.75rem;
+            border-radius: 15px;
+            word-wrap: break-word;
+        }
+
+        .chat-message.bot .message-bubble {
+            background: white;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chat-message.user .message-bubble {
+            background: #4caf50;
+            color: white;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+        }
+
+        .chatbot-input button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+        }
+
+        /* Social Share */
+        .social-share {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-btn.twitter {
+            background: #1da1f2;
+        }
+
+        .social-btn.facebook {
+            background: #4267b2;
+        }
+
+        .social-btn.whatsapp {
+            background: #25d366;
+        }
+
         @media (max-width: 768px) {
             header h1 {
                 font-size: 1.8rem;
@@ -500,6 +1073,19 @@
             section {
                 padding: 1.5rem;
             }
+
+            .chatbot-window {
+                width: calc(100vw - 40px);
+                right: -20px;
+            }
+
+            .dark-mode-toggle {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
@@ -509,13 +1095,19 @@
         <p>🍃 Juntos por un planeta más verde y sostenible 🌺</p>
     </header>
 
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Alternar modo oscuro">🌓</button>
+
     <nav>
         <ul>
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#consejos">Consejos</a></li>
             <li><a href="#calculadora">Calculadora CO₂</a></li>
-            <li><a href="#quiz">Quiz Ambiental</a></li>
-            <li><a href="#datos">Datos Curiosos</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#desafios">Desafíos</a></li>
+            <li><a href="#logros">Logros</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+            <li><a href="#impacto">Impacto</a></li>
+            <li><a href="#datos">Datos</a></li>
         </ul>
     </nav>
 
@@ -636,7 +1228,278 @@
                 </div>
             </div>
         </section>
+
+        <section id="desafios">
+            <h2>🏆 Desafíos Eco-Semanales</h2>
+            <p>Participa en nuestros desafíos semanales y haz la diferencia:</p>
+            
+            <div class="challenge-container">
+                <div class="challenge-card">
+                    <h3>💧 Desafío de esta semana</h3>
+                    <p><strong>Reduce tu consumo de agua en un 20%</strong></p>
+                    <p>Cierra el grifo mientras te enjabonas, reduce el tiempo de ducha a 5 minutos.</p>
+                    <div class="progress-bar">
+                        <div class="progress" id="challenge-progress" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text"><span id="days-completed">0</span>/7 días completados</p>
+                    <button onclick="markDayComplete()">✓ Marcar día completado</button>
+                </div>
+                
+                <div class="upcoming-challenges">
+                    <h4>Próximos desafíos:</h4>
+                    <ul>
+                        <li>🚲 Semana sin coche - Usa transporte sostenible</li>
+                        <li>🌱 Semana vegetariana - Reduce tu huella alimentaria</li>
+                        <li>♻️ Semana cero residuos - Minimiza tu basura</li>
+                        <li>💡 Semana de ahorro energético - Reduce tu consumo eléctrico</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="logros">
+            <h2>🏅 Logros y Reconocimientos</h2>
+            <p>Desbloquea insignias mientras adoptas hábitos más sostenibles:</p>
+            
+            <div class="achievements-container" id="achievements-container">
+                <!-- Los logros se generarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <section id="comparador">
+            <h2>📊 Comparador de Huella de Carbono</h2>
+            <p>Ve cómo se compara tu huella de carbono con los promedios:</p>
+            
+            <div class="comparison-chart" id="comparison-chart">
+                <!-- El gráfico se generará dinámicamente -->
+            </div>
+            
+            <div class="social-share">
+                <a href="#" class="social-btn twitter" onclick="shareOnTwitter(); return false;">
+                    <span>🐦</span> Compartir en Twitter
+                </a>
+                <a href="#" class="social-btn facebook" onclick="shareOnFacebook(); return false;">
+                    <span>👥</span> Compartir en Facebook
+                </a>
+                <a href="#" class="social-btn whatsapp" onclick="shareOnWhatsApp(); return false;">
+                    <span>💬</span> Compartir en WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <section id="recursos">
+            <h2>📚 Recursos y Enlaces Útiles</h2>
+            <p>Aprende más sobre sostenibilidad con estos recursos:</p>
+            
+            <div class="resources-grid">
+                <a href="https://www.un.org/es/climatechange" target="_blank" class="resource-card">
+                    <h4>🌍 ONU Cambio Climático</h4>
+                    <p>Información oficial sobre el cambio climático y las acciones globales.</p>
+                    <span class="resource-type">Organización</span>
+                </a>
+                <a href="https://www.greenpeace.org/" target="_blank" class="resource-card">
+                    <h4>🌿 Greenpeace</h4>
+                    <p>Campañas y recursos para proteger el medio ambiente.</p>
+                    <span class="resource-type">ONG</span>
+                </a>
+                <a href="https://www.worldwildlife.org/" target="_blank" class="resource-card">
+                    <h4>🐼 WWF</h4>
+                    <p>Conservación de la vida silvestre y protección de hábitats.</p>
+                    <span class="resource-type">ONG</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=0Puv0Pss33M" target="_blank" class="resource-card">
+                    <h4>🎥 Documental: Nuestro Planeta</h4>
+                    <p>Serie documental sobre la biodiversidad de la Tierra.</p>
+                    <span class="resource-type">Vídeo</span>
+                </a>
+                <a href="https://www.ipcc.ch/" target="_blank" class="resource-card">
+                    <h4>📊 IPCC</h4>
+                    <p>Informes científicos sobre el cambio climático.</p>
+                    <span class="resource-type">Investigación</span>
+                </a>
+                <a href="https://www.earthday.org/" target="_blank" class="resource-card">
+                    <h4>🌎 Día de la Tierra</h4>
+                    <p>Recursos y eventos para celebrar el Día de la Tierra.</p>
+                    <span class="resource-type">Evento</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="impacto">
+            <h2>🌟 Impacto Comunitario</h2>
+            <p>Juntos estamos haciendo la diferencia:</p>
+            
+            <div class="impact-counter">
+                <h3>🌍 Impacto Colectivo de Nuestra Comunidad</h3>
+                <div class="impact-stats">
+                    <div class="impact-stat">
+                        <div class="impact-number" id="trees-planted">0</div>
+                        <div class="impact-label">Árboles Plantados</div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="impact-number" id="co2-saved">0</div>
+                        <div class="impact-label">kg CO₂ Ahorrados</div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="impact-number" id="users-active">0</div>
+                        <div class="impact-label">Usuarios Activos</div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="impact-number" id="challenges-completed">0</div>
+                        <div class="impact-label">Desafíos Completados</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria">
+            <h2>🖼️ Galería: Antes y Después</h2>
+            <p>Imágenes que muestran el impacto del cambio climático:</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=600&h=400&fit=crop" alt="Glaciar" class="gallery-image">
+                    <div class="gallery-caption">
+                        <strong>Glaciares en Retroceso</strong><br>
+                        Los glaciares han perdido más del 30% de su masa
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&h=400&fit=crop" alt="Deforestación" class="gallery-image">
+                    <div class="gallery-caption">
+                        <strong>Deforestación Amazónica</strong><br>
+                        Se pierden millones de hectáreas cada año
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=600&h=400&fit=crop" alt="Coral" class="gallery-image">
+                    <div class="gallery-caption">
+                        <strong>Blanqueamiento de Corales</strong><br>
+                        El 50% de los corales han muerto desde 1980
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=600&h=400&fit=crop" alt="Sequía" class="gallery-image">
+                    <div class="gallery-caption">
+                        <strong>Lagos Secándose</strong><br>
+                        El cambio climático afecta fuentes de agua dulce
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=600&h=400&fit=crop" alt="Montaña" class="gallery-image">
+                    <div class="gallery-caption">
+                        <strong>Deshielo en Montañas</strong><br>
+                        Las nieves perpetuas están desapareciendo
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop" alt="Naturaleza" class="gallery-image">
+                    <div class="gallery-caption">
+                        <strong>Esperanza de Recuperación</strong><br>
+                        Con acciones podemos restaurar ecosistemas
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calendario">
+            <h2>📅 Calendario Ambiental</h2>
+            <p>Días importantes para el medio ambiente:</p>
+            
+            <div class="calendar-events">
+                <div class="calendar-event">
+                    <div class="event-date">📆 22 de Marzo</div>
+                    <div class="event-title">Día Mundial del Agua</div>
+                </div>
+                <div class="calendar-event">
+                    <div class="event-date">📆 22 de Abril</div>
+                    <div class="event-title">Día de la Tierra</div>
+                </div>
+                <div class="calendar-event">
+                    <div class="event-date">📆 22 de Mayo</div>
+                    <div class="event-title">Día Internacional de la Biodiversidad</div>
+                </div>
+                <div class="calendar-event">
+                    <div class="event-date">📆 5 de Junio</div>
+                    <div class="event-title">Día Mundial del Medio Ambiente</div>
+                </div>
+                <div class="calendar-event">
+                    <div class="event-date">📆 8 de Junio</div>
+                    <div class="event-title">Día Mundial de los Océanos</div>
+                </div>
+                <div class="calendar-event">
+                    <div class="event-date">📆 17 de Septiembre</div>
+                    <div class="event-title">Día Internacional de Protección de la Capa de Ozono</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonios">
+            <h2>💬 Testimonios</h2>
+            <p>Historias de personas que han adoptado un estilo de vida sostenible:</p>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <p class="testimonial-text">"Desde que empecé a usar transporte público y bicicleta, no solo reduje mi huella de carbono, sino que también mejoré mi salud física y mental. ¡Es un cambio que vale la pena!"</p>
+                    <p class="testimonial-author">María González</p>
+                    <p class="testimonial-role">Ingeniera Ambiental</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Implementar el compostaje en casa transformó mi relación con los residuos. Ahora entiendo el ciclo de la naturaleza y reduzco mi basura en un 60%."</p>
+                    <p class="testimonial-author">Carlos Fernández</p>
+                    <p class="testimonial-role">Profesor</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Adoptar una dieta más basada en plantas fue más fácil de lo que pensaba. Me siento mejor y sé que estoy contribuyendo a un planeta más sostenible."</p>
+                    <p class="testimonial-author">Ana Martínez</p>
+                    <p class="testimonial-role">Nutricionista</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 1rem;">
+                <button onclick="previousTestimonial()" style="margin: 0 0.5rem;">◀ Anterior</button>
+                <button onclick="nextTestimonial()" style="margin: 0 0.5rem;">Siguiente ▶</button>
+            </div>
+        </section>
+
+        <section id="newsletter">
+            <h2>✉️ Útenete a la Comunidad</h2>
+            <p>Recibe consejos ecológicos semanales en tu correo:</p>
+            
+            <div class="newsletter-form">
+                <h3>🌿 Suscríbete a Nuestro Newsletter</h3>
+                <form onsubmit="submitNewsletter(event)">
+                    <div class="form-row">
+                        <input type="text" id="newsletter-name" placeholder="Tu nombre" required>
+                        <input type="email" id="newsletter-email" placeholder="Tu correo electrónico" required>
+                    </div>
+                    <textarea id="newsletter-message" placeholder="¿Tienes alguna pregunta o sugerencia? (opcional)"></textarea>
+                    <button type="submit" style="width: 100%; margin-top: 1rem;">📬 Suscribirme</button>
+                </form>
+            </div>
+        </section>
     </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" onclick="toggleChatbot()" title="Eco-Asistente">🤖</button>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <span>🌿 Eco-Asistente</span>
+                <button onclick="toggleChatbot()" style="background: transparent; color: white; padding: 0.5rem;">✕</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="chat-message bot">
+                    <div class="message-bubble">
+                        ¡Hola! Soy tu Eco-Asistente. ¿En qué puedo ayudarte hoy? Puedo responder preguntas sobre reciclaje, ahorro de energía, y mucho más.
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                <button onclick="sendChatMessage()">➤</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p>🌿 Eco Conciencia - Cada acción cuenta para un mundo mejor</p>
@@ -838,6 +1701,308 @@
                 });
             });
         });
+
+        // ===== MODO OSCURO =====
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // Cargar preferencia de modo oscuro
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // ===== DESAFÍOS SEMANALES =====
+        function markDayComplete() {
+            const currentDays = parseInt(localStorage.getItem('challengeDays') || '0');
+            if (currentDays < 7) {
+                const newDays = currentDays + 1;
+                localStorage.setItem('challengeDays', newDays);
+                updateChallengeProgress(newDays);
+                
+                if (newDays === 7) {
+                    unlockAchievement('week-challenge');
+                    setTimeout(() => {
+                        alert('🎉 ¡Felicidades! Has completado el desafío semanal. ¡Has desbloqueado un nuevo logro!');
+                    }, 500);
+                }
+            }
+        }
+
+        function updateChallengeProgress(days) {
+            const percentage = (days / 7) * 100;
+            document.getElementById('challenge-progress').style.width = percentage + '%';
+            document.getElementById('days-completed').textContent = days;
+        }
+
+        // Cargar progreso del desafío
+        const savedDays = parseInt(localStorage.getItem('challengeDays') || '0');
+        updateChallengeProgress(savedDays);
+
+        // ===== SISTEMA DE LOGROS =====
+        const achievements = [
+            { id: 'first-calc', name: 'Primer Paso', description: 'Calculaste tu huella de carbono', icon: '🌱', unlocked: false },
+            { id: 'quiz-master', name: 'Experto Ambiental', description: 'Completaste el quiz con 100%', icon: '🎓', unlocked: false },
+            { id: 'week-challenge', name: 'Guerrero Verde', description: 'Completaste un desafío semanal', icon: '🏆', unlocked: false },
+            { id: 'eco-warrior', name: 'Eco Guerrero', description: 'Acumulaste 30 días de actividad', icon: '⭐', unlocked: false },
+            { id: 'share-master', name: 'Embajador Verde', description: 'Compartiste en redes sociales', icon: '📢', unlocked: false },
+            { id: 'all-sections', name: 'Explorador Completo', description: 'Visitaste todas las secciones', icon: '🌍', unlocked: false }
+        ];
+
+        function loadAchievements() {
+            const saved = localStorage.getItem('achievements');
+            if (saved) {
+                const savedIds = JSON.parse(saved);
+                achievements.forEach(ach => {
+                    if (savedIds.includes(ach.id)) {
+                        ach.unlocked = true;
+                    }
+                });
+            }
+        }
+
+        function unlockAchievement(achievementId) {
+            const achievement = achievements.find(a => a.id === achievementId);
+            if (achievement && !achievement.unlocked) {
+                achievement.unlocked = true;
+                const unlockedIds = achievements.filter(a => a.unlocked).map(a => a.id);
+                localStorage.setItem('achievements', JSON.stringify(unlockedIds));
+                displayAchievements();
+            }
+        }
+
+        function displayAchievements() {
+            const container = document.getElementById('achievements-container');
+            container.innerHTML = '';
+            
+            achievements.forEach(ach => {
+                const badge = document.createElement('div');
+                badge.className = 'achievement-badge' + (ach.unlocked ? '' : ' locked');
+                badge.innerHTML = `
+                    <div class="achievement-icon">${ach.unlocked ? ach.icon : '🔒'}</div>
+                    <div class="achievement-name">${ach.name}</div>
+                    <div class="achievement-description">${ach.description}</div>
+                `;
+                container.appendChild(badge);
+            });
+        }
+
+        loadAchievements();
+        displayAchievements();
+
+        // Desbloquear logro al calcular huella
+        const originalCalcularHuella = calcularHuella;
+        calcularHuella = function() {
+            originalCalcularHuella();
+            unlockAchievement('first-calc');
+        };
+
+        // Desbloquear logro al completar quiz perfectamente
+        const originalShowScore = showScore;
+        showScore = function() {
+            originalShowScore();
+            if (score === quizQuestions.length) {
+                unlockAchievement('quiz-master');
+            }
+        };
+
+        // ===== COMPARADOR DE HUELLA DE CARBONO =====
+        function displayComparison() {
+            const chart = document.getElementById('comparison-chart');
+            const userCO2 = parseFloat(localStorage.getItem('lastCO2') || '8.5');
+            const avgWorld = 10.5;
+            const avgCountry = 7.8;
+            const optimal = 2.5;
+
+            const maxValue = Math.max(userCO2, avgWorld, avgCountry, optimal);
+            
+            chart.innerHTML = `
+                <div class="bar-container">
+                    <div class="bar" style="height: ${(optimal/maxValue)*180}px">
+                        <div class="bar-value">${optimal} kg</div>
+                    </div>
+                    <div class="bar-label">Óptimo</div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar" style="height: ${(avgCountry/maxValue)*180}px">
+                        <div class="bar-value">${avgCountry} kg</div>
+                    </div>
+                    <div class="bar-label">Promedio País</div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar yours" style="height: ${(userCO2/maxValue)*180}px">
+                        <div class="bar-value">${userCO2} kg</div>
+                    </div>
+                    <div class="bar-label">Tu Huella</div>
+                </div>
+                <div class="bar-container">
+                    <div class="bar" style="height: ${(avgWorld/maxValue)*180}px">
+                        <div class="bar-value">${avgWorld} kg</div>
+                    </div>
+                    <div class="bar-label">Promedio Mundial</div>
+                </div>
+            `;
+        }
+
+        // Actualizar comparador al calcular huella
+        const originalCalcularHuella2 = calcularHuella;
+        calcularHuella = function() {
+            originalCalcularHuella2();
+            const km = parseFloat(document.getElementById('transporte').value) || 0;
+            const horas = parseFloat(document.getElementById('electricidad').value) || 0;
+            const carne = parseInt(document.getElementById('carne').value) || 0;
+            const totalCO2 = (km * CO2_FACTOR_TRANSPORTE + horas * CO2_FACTOR_ELECTRICIDAD + carne * CO2_FACTOR_CARNE).toFixed(2);
+            localStorage.setItem('lastCO2', totalCO2);
+            displayComparison();
+        };
+
+        displayComparison();
+
+        // ===== COMPARTIR EN REDES SOCIALES =====
+        function shareOnTwitter() {
+            const co2 = localStorage.getItem('lastCO2') || '0';
+            const text = `¡Acabo de calcular mi huella de carbono en Eco Conciencia! Mi huella diaria es de ${co2} kg CO₂. ¿Cuál es la tuya?`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+            unlockAchievement('share-master');
+        }
+
+        function shareOnFacebook() {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank');
+            unlockAchievement('share-master');
+        }
+
+        function shareOnWhatsApp() {
+            const co2 = localStorage.getItem('lastCO2') || '0';
+            const text = `¡Acabo de calcular mi huella de carbono! Mi huella diaria es de ${co2} kg CO₂. Calcúlalo tú también en Eco Conciencia.`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            unlockAchievement('share-master');
+        }
+
+        // ===== CONTADOR DE IMPACTO COMUNITARIO =====
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = Math.floor(target).toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        function updateImpactCounters() {
+            // Simulación de datos comunitarios (en una app real vendrían de un servidor)
+            const trees = 15847 + Math.floor(Math.random() * 100);
+            const co2Saved = 234567 + Math.floor(Math.random() * 1000);
+            const users = 8932 + Math.floor(Math.random() * 50);
+            const challenges = 3421 + Math.floor(Math.random() * 20);
+
+            animateCounter(document.getElementById('trees-planted'), trees);
+            animateCounter(document.getElementById('co2-saved'), co2Saved);
+            animateCounter(document.getElementById('users-active'), users);
+            animateCounter(document.getElementById('challenges-completed'), challenges);
+        }
+
+        // Actualizar contadores al cargar
+        updateImpactCounters();
+
+        // ===== TESTIMONIOS SLIDER =====
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+
+        function showTestimonial(index) {
+            testimonials.forEach((t, i) => {
+                t.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        function previousTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        // Auto-rotate testimonials
+        setInterval(nextTestimonial, 8000);
+
+        // ===== NEWSLETTER =====
+        function submitNewsletter(event) {
+            event.preventDefault();
+            const name = document.getElementById('newsletter-name').value;
+            const email = document.getElementById('newsletter-email').value;
+            const message = document.getElementById('newsletter-message').value;
+
+            // En una app real, esto enviaría los datos a un servidor
+            alert(`¡Gracias por suscribirte, ${name}! Te enviaremos consejos ecológicos a ${email}`);
+            
+            // Limpiar formulario
+            document.getElementById('newsletter-name').value = '';
+            document.getElementById('newsletter-email').value = '';
+            document.getElementById('newsletter-message').value = '';
+        }
+
+        // ===== CHATBOT =====
+        function toggleChatbot() {
+            const chatbot = document.getElementById('chatbot-window');
+            chatbot.classList.toggle('active');
+        }
+
+        const chatbotResponses = {
+            'reciclar': '♻️ Para reciclar correctamente, separa tus residuos en: plástico, vidrio, papel/cartón, y orgánicos. Limpia los envases antes de reciclarlos.',
+            'agua': '💧 Para ahorrar agua: cierra el grifo mientras te cepillas los dientes, toma duchas cortas (5 min), repara fugas, y recolecta agua de lluvia.',
+            'energia': '⚡ Para ahorrar energía: usa bombillas LED, desconecta aparatos que no uses, aprovecha la luz natural, y ajusta el termostato.',
+            'transporte': '🚲 Usa transporte sostenible: bicicleta, caminata, transporte público, o vehículos eléctricos. El coche compartido también ayuda.',
+            'plastico': '🌊 Reduce el plástico: usa bolsas reutilizables, botellas rellenables, evita pajitas de plástico, y compra productos con menos empaque.',
+            'compost': '🌿 El compostaje convierte residuos orgánicos en abono. Usa restos de frutas, verduras, cáscaras de huevo, y hojas secas.',
+            'arboles': '🌳 Plantar árboles ayuda a absorber CO₂, produce oxígeno, y crea hábitats para la fauna. Un árbol absorbe 22 kg de CO₂ al año.',
+            'default': '🌿 Puedo ayudarte con preguntas sobre: reciclaje, ahorro de agua, ahorro de energía, transporte sostenible, reducción de plástico, compostaje, y plantación de árboles. ¿Sobre qué te gustaría saber más?'
+        };
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim().toLowerCase();
+            
+            if (!message) return;
+
+            // Agregar mensaje del usuario
+            const messagesContainer = document.getElementById('chatbot-messages');
+            messagesContainer.innerHTML += `
+                <div class="chat-message user">
+                    <div class="message-bubble">${input.value}</div>
+                </div>
+            `;
+
+            // Buscar respuesta
+            let response = chatbotResponses['default'];
+            for (const [key, value] of Object.entries(chatbotResponses)) {
+                if (message.includes(key)) {
+                    response = value;
+                    break;
+                }
+            }
+
+            // Agregar respuesta del bot
+            setTimeout(() => {
+                messagesContainer.innerHTML += `
+                    <div class="chat-message bot">
+                        <div class="message-bubble">${response}</div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 500);
+
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
     </script>
 </body>
 </html>
