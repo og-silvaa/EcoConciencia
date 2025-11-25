@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Conciencia - Cuidemos Nuestro Planeta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #388e3c;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #4caf50;
+        }
+
+        .eco-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #f1f8e9 0%, #dcedc8 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid #4caf50;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tip-card h3 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-card p {
+            color: #555;
+        }
+
+        .calculator {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .calculator h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #c8e6c9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4caf50;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+
+        .result .co2-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+
+        .quiz-container {
+            margin-top: 1.5rem;
+        }
+
+        .quiz-question {
+            background: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-question h4 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid #c8e6c9;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
+        .quiz-option.correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+
+        .quiz-option.incorrect {
+            background: #ffcdd2;
+            border-color: #e53935;
+        }
+
+        .quiz-score {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .quiz-score.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-score h3 {
+            color: #2e7d32;
+            font-size: 1.5rem;
+        }
+
+        .quiz-score p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .facts-carousel {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1.5rem;
+            position: relative;
+            min-height: 150px;
+        }
+
+        .fact-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .carousel-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 Eco Conciencia</h1>
+        <p>Juntos por un planeta más verde y sostenible</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#consejos">Consejos</a></li>
+            <li><a href="#calculadora">Calculadora CO₂</a></li>
+            <li><a href="#quiz">Quiz Ambiental</a></li>
+            <li><a href="#datos">Datos Curiosos</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h2>🌍 ¿Qué es la Eco Conciencia?</h2>
+            <p>La eco conciencia es la sensibilidad y responsabilidad que desarrollamos hacia el medio ambiente. Se trata de comprender cómo nuestras acciones diarias impactan en el planeta y tomar decisiones que favorezcan la sostenibilidad y la preservación de los recursos naturales para las generaciones futuras.</p>
+            
+            <div class="facts-carousel">
+                <p class="fact-text" id="fact-text">"Cada año se vierten al océano más de 8 millones de toneladas de plástico."</p>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" onclick="previousFact()">◀</button>
+                    <button class="carousel-btn" onclick="nextFact()">▶</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="consejos">
+            <h2>💡 Consejos para Cuidar el Planeta</h2>
+            <p>Pequeñas acciones pueden generar grandes cambios. Aquí te dejamos algunos consejos prácticos:</p>
+            
+            <div class="eco-tips">
+                <div class="tip-card">
+                    <h3><span class="icon">💧</span> Ahorra Agua</h3>
+                    <p>Cierra el grifo mientras te cepillas los dientes. Un grifo abierto gasta hasta 12 litros por minuto. También puedes recolectar agua de lluvia para regar tus plantas.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">⚡</span> Reduce el Consumo Energético</h3>
+                    <p>Apaga las luces cuando salgas de una habitación y desconecta los aparatos que no uses. Utiliza bombillas LED que consumen hasta un 80% menos de energía.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">♻️</span> Recicla Correctamente</h3>
+                    <p>Separa tus residuos: orgánicos, plásticos, vidrio y papel. Cada material tiene su proceso de reciclaje específico que permite darle una nueva vida.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">🚲</span> Transporte Sostenible</h3>
+                    <p>Utiliza bicicleta, camina o usa transporte público cuando sea posible. Reduce tu huella de carbono y mejora tu salud al mismo tiempo.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">🛒</span> Consumo Responsable</h3>
+                    <p>Compra productos locales y de temporada. Lleva tu propia bolsa reutilizable y evita productos con exceso de empaques plásticos.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">🌱</span> Planta Árboles</h3>
+                    <p>Los árboles absorben CO₂ y producen oxígeno. Un solo árbol puede absorber hasta 22 kg de CO₂ al año. ¡Planta uno en tu jardín o comunidad!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculadora">
+            <h2>🧮 Calculadora de Huella de Carbono</h2>
+            <p>Calcula tu impacto ambiental diario y descubre cómo puedes reducirlo.</p>
+            
+            <div class="calculator">
+                <h3>Calcula tu huella de carbono diaria</h3>
+                <div class="form-group">
+                    <label for="transporte">¿Cuántos kilómetros recorres en coche al día?</label>
+                    <input type="number" id="transporte" placeholder="Ej: 20" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="electricidad">¿Cuántas horas usas aparatos eléctricos al día?</label>
+                    <input type="number" id="electricidad" placeholder="Ej: 8" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="carne">¿Cuántas porciones de carne consumes al día?</label>
+                    <select id="carne">
+                        <option value="0">Ninguna (vegetariano/vegano)</option>
+                        <option value="1">1 porción</option>
+                        <option value="2">2 porciones</option>
+                        <option value="3">3 o más porciones</option>
+                    </select>
+                </div>
+                <button onclick="calcularHuella()">Calcular mi Huella</button>
+                
+                <div class="result" id="resultado">
+                    <h4>Tu huella de carbono diaria aproximada:</h4>
+                    <p class="co2-value" id="co2-value">0 kg CO₂</p>
+                    <p id="recomendacion"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2>🎯 Quiz Ambiental</h2>
+            <p>Pon a prueba tus conocimientos sobre el medio ambiente.</p>
+            
+            <div class="quiz-container" id="quiz-container">
+                <!-- Las preguntas se generarán dinámicamente con JavaScript -->
+            </div>
+            
+            <div class="quiz-score" id="quiz-score">
+                <h3>¡Quiz Completado!</h3>
+                <p id="score-text"></p>
+                <button onclick="reiniciarQuiz()" style="margin-top: 1rem;">Intentar de nuevo</button>
+            </div>
+        </section>
+
+        <section id="datos">
+            <h2>📊 Datos Importantes</h2>
+            <p>Conocer la realidad nos ayuda a tomar mejores decisiones:</p>
+            
+            <div class="eco-tips">
+                <div class="tip-card">
+                    <h3><span class="icon">🌡️</span> Cambio Climático</h3>
+                    <p>La temperatura global ha aumentado 1.1°C desde la era preindustrial. Los científicos advierten que superar los 1.5°C tendría consecuencias catastróficas.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">🌊</span> Océanos en Peligro</h3>
+                    <p>El 71% de la superficie terrestre está cubierta de agua, pero solo el 3% es agua dulce. Proteger nuestros océanos es vital para la vida en la Tierra.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">🦋</span> Biodiversidad</h3>
+                    <p>Más de 1 millón de especies están en peligro de extinción. La pérdida de biodiversidad afecta los ecosistemas y, en última instancia, a los seres humanos.</p>
+                </div>
+                <div class="tip-card">
+                    <h3><span class="icon">🗑️</span> Residuos</h3>
+                    <p>Cada persona genera aproximadamente 1.2 kg de basura al día. El reciclaje y la reducción de residuos son fundamentales para un futuro sostenible.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🌿 Eco Conciencia - Cada acción cuenta para un mundo mejor</p>
+        <p>© 2024 - Hecho con amor por el planeta</p>
+    </footer>
+
+    <script>
+        // Datos curiosos para el carrusel
+        const facts = [
+            "Cada año se vierten al océano más de 8 millones de toneladas de plástico.",
+            "Un árbol adulto puede absorber hasta 22 kg de CO₂ al año.",
+            "El 70% de la basura que generamos podría ser reciclada, pero solo reciclamos el 30%.",
+            "Una bolsa de plástico tarda hasta 500 años en degradarse.",
+            "Apagar las luces al salir de una habitación puede ahorrar hasta un 10% de energía.",
+            "El agua cubre el 71% de la Tierra, pero solo el 2.5% es agua dulce.",
+            "La deforestación contribuye al 20% de las emisiones globales de gases de efecto invernadero.",
+            "Cada día se extinguen aproximadamente 150 especies de animales y plantas."
+        ];
+        
+        let currentFactIndex = 0;
+        
+        function showFact() {
+            document.getElementById('fact-text').textContent = `"${facts[currentFactIndex]}"`;
+        }
+        
+        function nextFact() {
+            currentFactIndex = (currentFactIndex + 1) % facts.length;
+            showFact();
+        }
+        
+        function previousFact() {
+            currentFactIndex = (currentFactIndex - 1 + facts.length) % facts.length;
+            showFact();
+        }
+        
+        // Auto-rotate facts every 5 seconds
+        setInterval(nextFact, 5000);
+
+        // Calculadora de huella de carbono
+        function calcularHuella() {
+            const km = parseFloat(document.getElementById('transporte').value) || 0;
+            const horas = parseFloat(document.getElementById('electricidad').value) || 0;
+            const carne = parseInt(document.getElementById('carne').value) || 0;
+            
+            // Fórmulas aproximadas de CO2
+            const co2Transporte = km * 0.21; // kg CO2 por km en coche promedio
+            const co2Electricidad = horas * 0.1; // kg CO2 por hora de uso eléctrico promedio
+            const co2Carne = carne * 2.5; // kg CO2 por porción de carne
+            
+            const totalCO2 = (co2Transporte + co2Electricidad + co2Carne).toFixed(2);
+            
+            document.getElementById('co2-value').textContent = `${totalCO2} kg CO₂`;
+            
+            let recomendacion = "";
+            if (totalCO2 < 5) {
+                recomendacion = "¡Excelente! Tu huella de carbono es baja. Sigue así y anima a otros a hacer lo mismo.";
+            } else if (totalCO2 < 10) {
+                recomendacion = "Tu huella es moderada. Considera usar más transporte público o reducir el consumo de carne.";
+            } else {
+                recomendacion = "Tu huella es alta. Te recomendamos revisar tus hábitos de transporte y consumo para reducir tu impacto.";
+            }
+            
+            document.getElementById('recomendacion').textContent = recomendacion;
+            document.getElementById('resultado').classList.add('show');
+        }
+
+        // Quiz ambiental
+        const quizQuestions = [
+            {
+                question: "¿Cuánto tiempo tarda en degradarse una botella de plástico?",
+                options: ["10 años", "100 años", "450 años", "1000 años"],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es el gas principal responsable del efecto invernadero?",
+                options: ["Oxígeno", "Dióxido de carbono", "Nitrógeno", "Hidrógeno"],
+                correct: 1
+            },
+            {
+                question: "¿Qué porcentaje de agua en la Tierra es agua dulce?",
+                options: ["3%", "10%", "25%", "50%"],
+                correct: 0
+            },
+            {
+                question: "¿Cuál es la principal causa de la deforestación?",
+                options: ["Incendios naturales", "Agricultura y ganadería", "Urbanización", "Minería"],
+                correct: 1
+            },
+            {
+                question: "¿Cuántos litros de agua se necesitan para producir 1 kg de carne de res?",
+                options: ["100 litros", "1,000 litros", "5,000 litros", "15,000 litros"],
+                correct: 3
+            }
+        ];
+        
+        let currentQuestion = 0;
+        let score = 0;
+        let quizAnswered = [];
+        
+        function initQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            quizAnswered = [];
+            document.getElementById('quiz-score').classList.remove('show');
+            renderQuiz();
+        }
+        
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((q, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <h4>Pregunta ${qIndex + 1}: ${q.question}</h4>
+                    <div class="quiz-options" id="options-${qIndex}">
+                        ${q.options.map((opt, oIndex) => `
+                            <div class="quiz-option" data-question="${qIndex}" data-option="${oIndex}" onclick="selectOption(${qIndex}, ${oIndex})">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+        
+        function selectOption(questionIndex, optionIndex) {
+            if (quizAnswered.includes(questionIndex)) return;
+            
+            quizAnswered.push(questionIndex);
+            const options = document.querySelectorAll(`#options-${questionIndex} .quiz-option`);
+            const correctIndex = quizQuestions[questionIndex].correct;
+            
+            options.forEach((opt, idx) => {
+                if (idx === correctIndex) {
+                    opt.classList.add('correct');
+                } else if (idx === optionIndex && idx !== correctIndex) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            if (optionIndex === correctIndex) {
+                score++;
+            }
+            
+            // Check if quiz is complete
+            if (quizAnswered.length === quizQuestions.length) {
+                setTimeout(showScore, 500);
+            }
+        }
+        
+        function showScore() {
+            const scoreDiv = document.getElementById('quiz-score');
+            const scoreText = document.getElementById('score-text');
+            
+            let message = "";
+            const percentage = (score / quizQuestions.length) * 100;
+            
+            if (percentage === 100) {
+                message = "¡Perfecto! Eres un verdadero experto ambiental. 🌟";
+            } else if (percentage >= 60) {
+                message = "¡Muy bien! Tienes buenos conocimientos ambientales. 👏";
+            } else {
+                message = "Puedes mejorar. ¡Sigue aprendiendo sobre el medio ambiente! 📚";
+            }
+            
+            scoreText.textContent = `Has acertado ${score} de ${quizQuestions.length} preguntas. ${message}`;
+            scoreDiv.classList.add('show');
+        }
+        
+        function reiniciarQuiz() {
+            initQuiz();
+        }
+        
+        // Inicializar el quiz al cargar la página
+        document.addEventListener('DOMContentLoaded', initQuiz);
+        
+        // Smooth scroll para navegación
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
